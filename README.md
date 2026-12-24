@@ -54,3 +54,7 @@ unlocked levels run together, so later work cannot silently break an earlier lev
 - React questions can import `react` and their own files only.
 - In the React sandbox `localStorage` is an in-memory stand-in, so preview data does not
   survive a browser refresh.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
