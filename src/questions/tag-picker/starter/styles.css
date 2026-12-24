@@ -1,0 +1,31 @@
+/* Styling is provided so you can focus on behaviour. Use these class names
+   if you want the picker to look finished; the tests do not check them. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #f4f6f9;
+  color: #1c2333;
+}
+
+.picker { max-width: 460px; margin: 0 auto; padding: 24px 20px; }
+.picker h1 { margin: 0 0 16px; font-size: 20px; }
+
+.selected { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 999px; background: #dfe6ff; font-size: 14px; }
+.tag button { border: 0; background: none; padding: 0 4px; font: inherit; line-height: 1; cursor: pointer; color: #3a4a8a; }
+.tag button:hover { color: #000; }
+
+.field { width: 100%; padding: 9px 12px; border: 1px solid #b9c1d1; border-radius: 6px; font: inherit; background: #fff; }
+.field:disabled { background: #e9ecf2; }
+
+.suggestions { list-style: none; margin: 4px 0 0; padding: 4px; border: 1px solid #b9c1d1; border-radius: 6px; background: #fff; }
+.suggestions li { padding: 7px 10px; border-radius: 4px; cursor: pointer; }
+.suggestions li:hover { background: #eef1f7; }
+.suggestions li[aria-selected='true'] { background: #2743f0; color: #fff; }
+.suggestions mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+
+.create { margin-top: 6px; padding: 7px 10px; border: 1px dashed #8a94ab; border-radius: 6px; background: #fff; font: inherit; cursor: pointer; }
+.counter { margin-top: 10px; font-size: 13px; color: #586079; }

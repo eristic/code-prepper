@@ -1,0 +1,23 @@
+// The skills the picker can suggest. Leave this list as it is: the tests rely on it.
+export const SKILLS = [
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'Redux',
+  'Node.js',
+  'Python',
+  'Django',
+  'Flask',
+  'PostgreSQL',
+  'GraphQL',
+  'Docker',
+  'Kubernetes',
+  'Java',
+  'Go',
+  'Rust',
+  'CSS',
+  'HTML',
+  'Testing',
+  'Accessibility',
+  'Design Systems',
+];

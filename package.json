@@ -1,0 +1,34 @@
+{
+  "name": "code-prepper",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "node scripts/build-runner.mjs && vite",
+    "build": "node scripts/build-runner.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verify": "node scripts/verify-python.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@babel/standalone": "^7.29.21",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
