@@ -9,6 +9,9 @@ into four levels; passing a level's hidden tests unlocks the next. There is a
 - **Back end**: Python. Your code runs in the browser with Pyodide and is checked by
   `unittest` tests.
 
+There is also a **flash card game** for learning and relearning syntax by repetition, in
+Python or TypeScript. See [Flash cards](#flash-cards).
+
 Everything runs in the browser; there is no server. Progress is saved in `localStorage`.
 
 ## Run it
@@ -26,6 +29,7 @@ Other commands:
 
 - `npm run build` typechecks and builds a static site into `dist/`.
 - `npm run verify` runs each Python reference solution against its tests with your local `python3`.
+- `npm run verify:cards` checks every flash card's answer by running its code (needs `python3`).
 - Add `?dev` to the URL (`http://localhost:5173/?dev#/q/kanban-board`) to get a
   "Load solution" button, useful for checking a question you are writing.
 
@@ -47,6 +51,36 @@ src/questions/<id>/
 
 React questions must default-export the component from `App.jsx`. Tests for all
 unlocked levels run together, so later work cannot silently break an earlier level.
+
+## Flash cards
+
+Open `#/flash` (or "Flash cards" on the home page) and pick Python or TypeScript. An 8-bit
+walker follows a road to a flag on the horizon; each level is a stretch of road with a
+numbered gate.
+
+- A level is 5 cards, and every answer is typed. Quote style, spacing around punctuation
+  and a trailing `;` are ignored; letter case is not.
+- All 5 right passes the level. One wrong answer shows the answer and why, then restarts
+  the level with a new draw. Passed levels are never lost and can be replayed for practice.
+- Each level draws 4 cards from its own pool plus 1 review card from an earlier level.
+  Cards you have missed come up more often. An attempt starts with the review card, then
+  goes from the level's simpler cards to its harder ones.
+- The road climbs slowly. Python has 26 levels: starter (one-line basics, no tricks),
+  easy, moderate, a "catches" level for the classic gotchas, advanced, then multi-line
+  snippets. TypeScript has 30, with a block of JavaScript helper levels after the catches.
+
+A level is one file, `src/flashcards/decks/<lang>/NN-slug.ts`, exporting a `FlashLevel`
+with at least 10 cards, written from simpler to harder (see `src/flashcards/types.ts`).
+Card kinds:
+
+- `output`: type what the code prints. With `verify: 'compile'` it is a type question, and
+  the hidden `check` holds `type _c = Expect<Equal<T, ___>>;`.
+- `fill`: type what replaces the one `___` in `code`; `expect` is what the filled code prints.
+- `recall`: name a keyword or method. Not machine-checked; at most 2 per level.
+
+Run `npm run verify:cards` after editing (`npm run verify:cards -- python/03` for one
+file). It runs each card and compares the output with the stated answer, tries every
+accepted answer of a fill card, and typechecks every TypeScript card.
 
 ## Limits
 

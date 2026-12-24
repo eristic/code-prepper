@@ -6,7 +6,8 @@
     "dev": "node scripts/build-runner.mjs && vite",
     "build": "node scripts/build-runner.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "verify": "node scripts/verify-python.mjs"
+    "verify": "node scripts/verify-python.mjs",
+    "verify:cards": "node scripts/verify-cards.mjs"
   },
   "keywords": [],
   "author": "",

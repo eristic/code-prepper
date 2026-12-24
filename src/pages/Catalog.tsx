@@ -53,6 +53,31 @@ export default function Catalog() {
         </figure>
       </header>
 
+      <section className="track track-flash">
+        <div className="track-head">
+          <h2>Flash cards</h2>
+          <p>Python or TypeScript. Typed answers, five cards a level.</p>
+        </div>
+        <ul className="exercises">
+          <li className="exercise">
+            <div className="exercise-main">
+              <h3>
+                <a href="#/flash">The road</a>
+              </h3>
+              <p>
+                Learn and relearn syntax by repetition. Walk a pixel road from easy one-liners to multi-line snippets;
+                a wrong answer sends you back to the start of the level.
+              </p>
+              <p className="exercise-tags">syntax, built-ins, tracing code</p>
+            </div>
+            <div className="exercise-run" />
+            <a className="btn btn-primary exercise-action" href="#/flash" aria-label="Play flash cards">
+              Play
+            </a>
+          </li>
+        </ul>
+      </section>
+
       {TRACKS.map((track) => {
         const list = questions.filter((q) => q.track === track.id);
         if (list.length === 0) return null;
