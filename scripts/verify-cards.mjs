@@ -20,7 +20,7 @@ import { transform } from 'esbuild';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const decksDir = path.join(root, 'src', 'flashcards', 'decks');
 const filters = process.argv.slice(2);
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prepper-cards-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'code-feeder-cards-'));
 const BLANK = '___';
 const TYPE_HELPERS =
   'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\n' +

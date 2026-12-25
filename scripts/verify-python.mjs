@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 's
 let ok = true;
 
 function run(qdir, variant) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prepper-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'code-feeder-'));
   for (const f of fs.readdirSync(path.join(qdir, variant))) fs.copyFileSync(path.join(qdir, variant, f), path.join(tmp, f));
   for (const f of fs.readdirSync(path.join(qdir, 'tests'))) fs.copyFileSync(path.join(qdir, 'tests', f), path.join(tmp, 'test_' + f));
   try {

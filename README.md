@@ -1,4 +1,4 @@
-# Code Prepper
+# code-feeder
 
 Timed, project-style interview practice. Each exercise is one small project split
 into four levels; passing a level's hidden tests unlocks the next. There is a

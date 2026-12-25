@@ -22,6 +22,7 @@ export interface Best {
   splits?: (number | null)[];
 }
 
+// Keeps the old app name so existing saved progress still loads.
 const key = (id: string) => `code-prepper:v1:progress:${id}`;
 const bestKey = (id: string) => `code-prepper:v1:best:${id}`;
 

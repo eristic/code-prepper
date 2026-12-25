@@ -41,7 +41,7 @@ export default function Catalog() {
   return (
     <div className="catalog">
       <header className="catalog-head">
-        <div className="brand">Code Prepper</div>
+        <div className="brand">code-feeder</div>
         <h1>One hour. One small project. Four levels.</h1>
         <p>
           Interview practice shaped like the real assessment: you build something that works, and each level's tests

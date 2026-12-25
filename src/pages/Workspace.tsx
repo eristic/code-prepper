@@ -19,7 +19,7 @@ const configureMonaco: BeforeMount = (monaco) => {
   ts?.javascriptDefaults?.setCompilerOptions({ jsx: ts.JsxEmit.React, allowNonTsExtensions: true, target: ts.ScriptTarget.ESNext });
   ts?.javascriptDefaults?.setDiagnosticsOptions({ noSemanticValidation: true, noSyntaxValidation: false });
   // A navy editor well that sits inside the light frame.
-  monaco.editor.defineTheme('prepper', {
+  monaco.editor.defineTheme('code-feeder', {
     base: 'vs-dark',
     inherit: true,
     rules: [
@@ -245,7 +245,7 @@ export default function Workspace({ question }: { question: Question }) {
           </div>
           <div className="editor-host">
             <Editor
-              theme="prepper"
+              theme="code-feeder"
               path={`${question.id}/${activeFile}`}
               language={LANGUAGE[extension] ?? 'plaintext'}
               value={editorFiles[activeFile] ?? ''}

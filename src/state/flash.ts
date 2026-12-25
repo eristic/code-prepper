@@ -7,6 +7,7 @@ export interface FlashProgress {
   misses: Record<string, number>;
 }
 
+// Keeps the old app name so existing saved progress still loads.
 const key = (lang: FlashLang) => `code-prepper:v2:flash:${lang}`;
 
 export function loadFlash(lang: FlashLang): FlashProgress {
